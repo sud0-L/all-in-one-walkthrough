@@ -42,12 +42,12 @@ We see the output:
 ```bash
 
 .hta              (Status: 403)
-.htpasswd	  (Status: 403)
-.htaccess	  (Status: 403)
-.index.html	  (Status: 200)
-server-status	  (Status: 403)
+.htpasswd	        (Status: 403)
+.htaccess	        (Status: 403)
+.index.html	      (Status: 200)
+server-status	    (Status: 403)
 hackathons        (Status: 200) 
-wordpress	  (Status: 301) [--> http://<server>/wordpress/]
+wordpress	        (Status: 301) [--> http://<server>/wordpress/]
 
 
 ```
@@ -56,7 +56,6 @@ Let's use wpscan to see if we can uncover any exploits or vulnerabilities
 ```bash
 
 wpscan --url http://10.201.64.69/wordpress
-
 
 ```
 We did find some vulnerabilities, in the meantime let's look around at the directories that we enumerated. 
@@ -71,15 +70,15 @@ http://<server>/wordpress
 ```
 Navigating here brings us to this screen:
 
-<insert 4. navigating to wordpress>
+<img width="1274" height="1438" alt="4  navigating to wordpress" src="https://github.com/user-attachments/assets/ca9ff756-1661-451d-8956-a64cbbf777b9" />
 
 After some digging around we find this webpage with only this as it's text
 
-<insert 7. hackathon page>
+<img width="838" height="56" alt="7  hackathon page" src="https://github.com/user-attachments/assets/dbf4bd85-91a0-4935-9399-bb43ada324db" />
 
 Further inspecting the page source gives another clue. 
 
-<insert 8. hackathon html>
+<img width="633" height="128" alt="8  hackathon html" src="https://github.com/user-attachments/assets/ac24ef75-120b-4ca8-a7d7-dd8fb0e4160c" />
 
 Based on the clues that we've been given we can assume that this is going to be a vigenre cipher. If you need the key, pay close attention to the line before the cipher.
 
@@ -137,7 +136,7 @@ This is where we are going to inject our payload to get the PHP reverse shell (c
 
 Inject this code into 404.php
 
-<insert 16. updating php reverse shell)
+<img width="841" height="418" alt="16  updating php reverse shell - github" src="https://github.com/user-attachments/assets/2c959318-6eb1-4a3d-8cea-c858f1190156" />
 
 Start your netcat listener:
 
